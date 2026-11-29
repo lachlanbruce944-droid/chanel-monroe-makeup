@@ -235,3 +235,5 @@ Six automated enquiry/search/navigation checks passed. Live checks: all 26 prici
 - 2026-11-29: About timeline tiles removed; rotating descriptions use text without boxes and whole-word responsive wrapping. Gallery photo counts removed.
 
 - 2026-11-29: Work captions now sit below images; public buttons use transparent frosted glass with hairline borders. Scrollbars are hidden without disabling scrolling; site descriptions have transparent glass tiles.
+
+- 2026-11-29: Restore original button styling; retain below-image work descriptions, invisible scrollbars and transparent site-description tiles.

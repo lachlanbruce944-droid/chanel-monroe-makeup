@@ -505,3 +505,5 @@ All notable changes to the Chanel Monroe Makeup website, newest first. Every cha
 - Created repo with website, gallery and brand images, Chanel's 32 Instagram photos (`images/instagram/`, `index.csv`), inspiration `credits.csv`. Commit 7e424f8.
 
 - 2026-11-29: Float work captions beneath images, hide scrollbars while retaining scrolling, restore transparent site-description tiles, and apply reflective frosted glass styling to public-site buttons.
+
+- 2026-11-29: Restore original button styling; retain below-image work descriptions, invisible scrollbars and transparent site-description tiles.
