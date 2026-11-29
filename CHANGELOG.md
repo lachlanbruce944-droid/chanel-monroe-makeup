@@ -1,3 +1,9 @@
+## 2026-11-29
+- Remove Chanel photo popup heading and add a floating transparent X close button.
+
+## 2026-11-29
+- Remove About timeline tiles, keep rotating descriptions without boxes, wrap complete words responsively, and remove gallery photo counts.
+
 ## 29 November 2026 — About section order
 
 Place Chanel’s Work directly after the timeline and before the website description tabs on desktop and mobile.

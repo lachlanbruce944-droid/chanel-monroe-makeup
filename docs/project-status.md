@@ -231,3 +231,5 @@ Six automated enquiry/search/navigation checks passed. Live checks: all 26 prici
 
 
 26 November 2026: Hold-to-flag image review added to gallery and image viewers. Local flags can be reviewed, undone and exported as chanel-image-removal-flags.js for editorial removal.
+
+- 2026-11-29: About timeline tiles removed; rotating descriptions use text without boxes and whole-word responsive wrapping. Gallery photo counts removed.

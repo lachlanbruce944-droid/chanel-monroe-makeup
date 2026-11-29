@@ -124,7 +124,7 @@ var SEL={},SEEN={};function remixAll(){GROUPS.forEach(function(g){SEL[g.id]=pick
 function renderNav(){
   var h='<div class="item"><button class="gbtn" data-p="about">About</button></div><span class="sep"></span>';
   h+=GROUPS.map(function(g,i){
-    var subs=g.subs.map(function(s){return '<button data-g="'+i+'" data-s="'+esc(s)+'">'+esc(s)+'<small>'+items().filter(function(x){return !x.own&&x.s===s&&!hid(x)}).length+'</small></button>'}).join('');
+    var subs=g.subs.map(function(s){return '<button data-g="'+i+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join('');
     return '<div class="item"><button class="gbtn" data-g="'+i+'">'+g.name+'</button><div class="dd"><button data-g="'+i+'" data-s=""><b>All '+g.name+'</b></button>'+subs+'</div></div>'}).join('');
   h+='<span class="sep"></span>'+PAGES.slice(1).map(function(p){return '<div class="item"><button class="gbtn" data-p="'+p.id+'">'+p.name+'</button></div>'}).join('');
   $('nav').innerHTML=h;markNav();
@@ -295,7 +295,6 @@ function pageHTML(id){
     h='<div class="about-hero"><figure class="me"><button type="button" class="profile-gallery-open" aria-label="Open Chanel’s photo gallery"><img src="'+(window.ABOUT_PHOTO||'images/about/chanel.jpg')+'" alt="Chanel Monroe" onerror="this.closest(\'.me\').remove()"></button></figure><div class="me-txt">'+
       '<h1 class="brand-title">'+$('brand').innerHTML+'</h1><p class="lead">Mobile makeup artist on the Gold Coast. Bridal, glam, editorial, character and party looks.</p>'+
       '<p class="about-lines" id="aboutLine">'+esc(lines[0]||'Makeup for every kind of day, from barely there to full character.')+'</p></div></div>'+
-      '<ol class="tline" aria-label="Chanel’s journey">'+ABOUT_BIO.map(function(b,i){return '<li><button type="button" class="milestone" aria-expanded="false" aria-controls="milestone-detail-'+i+'"><span class="yr">'+esc(b[0])+'</span><b>'+esc(b[1])+'</b><span class="milestone-hint">More</span></button><div class="milestone-detail" id="milestone-detail-'+i+'" hidden><span class="ln">'+esc(b[2])+'</span></div></li>'}).join('')+'</ol>'+
       '<h3 style="text-align:center">Chanel’s work</h3><div class="agrid" id="agrid"></div>'+tourHTML()+teamHTML()+
       '<p><a class="pill" style="text-decoration:none;display:inline-block;margin-top:10px" href="'+ig+'" target="_blank" rel="noopener">Follow on Instagram</a></p>';
     if(lines.length>1){var n=0;aboutTimer=setInterval(function(){var p=$('aboutLine');if(!p)return clearInterval(aboutTimer);p.style.opacity=0;setTimeout(function(){n=(n+1)%lines.length;p.textContent=lines[n];p.style.opacity=1},400)},3800)}
@@ -597,7 +596,7 @@ function openProfileCollection(photos){
   if(!photos.length)return;
   var dialog=document.getElementById('profileCollection');if(dialog)dialog.remove();
   dialog=document.createElement('dialog');dialog.id='profileCollection';dialog.className='profile-collection';dialog.setAttribute('aria-label','Chanel’s photo gallery');
-  dialog.innerHTML='<header><h2>Chanel Monroe · '+photos.length+' photos</h2><button type="button" data-profile-close>Close</button></header><div class="profile-photo-grid">'+photos.map(function(x,i){return '<button type="button" data-profile-photo="'+i+'" style="--i:'+i+'" aria-label="Open Chanel photo '+(i+1)+'"><img loading="lazy" src="'+esc(small(x.src))+'" data-full="'+esc(x.src)+'" onerror="this.onerror=null;this.src=this.dataset.full" alt="'+esc(desc(x))+'"></button>'}).join('')+'</div>';
+  dialog.innerHTML='<button type="button" class="profile-close" data-profile-close aria-label="Close Chanel’s photo gallery"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="profile-photo-grid">'+photos.map(function(x,i){return '<button type="button" data-profile-photo="'+i+'" style="--i:'+i+'" aria-label="Open Chanel photo '+(i+1)+'"><img loading="lazy" src="'+esc(small(x.src))+'" data-full="'+esc(x.src)+'" onerror="this.onerror=null;this.src=this.dataset.full" alt="'+esc(desc(x))+'"></button>'}).join('')+'</div>';
   document.body.appendChild(dialog);
   var trigger=document.activeElement;
   dialog.addEventListener('close',function(){if(trigger&&trigger.isConnected)trigger.focus()});
@@ -616,13 +615,12 @@ function buildAboutGrid(own){
     if(!grid||!work.length)return;
     var x=work[k],main=grid.querySelector('.work-main');
     main.innerHTML='<button type="button" class="cell" aria-label="Open main work photo"><img decoding="async" src="'+esc(x.src)+'" alt="'+esc(desc(x))+'"><span>'+esc(desc(x))+'</span></button>';
-    grid.querySelector('output').textContent=(k+1)+' / '+work.length;
     grid.querySelectorAll('[data-work-photo]').forEach(function(tile){tile.setAttribute('aria-pressed',+tile.dataset.workPhoto===k?'true':'false')});
   }
   if(grid&&work.length){
     grid.classList.add('work-gallery');grid.setAttribute('role','region');grid.setAttribute('aria-label','Chanel’s work gallery');
     var half=Math.ceil(work.length/2);
-    grid.innerHTML='<div class="work-stage"><div class="work-wing" aria-label="Work thumbnails left">'+work.slice(0,half).map(thumb).join('')+'</div><div class="work-main"></div><div class="work-wing" aria-label="Work thumbnails right">'+work.slice(half).map(function(x,i){return thumb(x,i+half)}).join('')+'</div></div><div class="about-controls"><button type="button" data-step="-1" aria-label="Previous work photo">‹</button><output aria-live="off"></output><button type="button" data-step="1" aria-label="Next work photo">›</button></div>';
+    grid.innerHTML='<div class="work-stage"><div class="work-wing" aria-label="Work thumbnails left">'+work.slice(0,half).map(thumb).join('')+'</div><div class="work-main"></div><div class="work-wing" aria-label="Work thumbnails right">'+work.slice(half).map(function(x,i){return thumb(x,i+half)}).join('')+'</div></div><div class="about-controls"><button type="button" data-step="-1" aria-label="Previous work photo">‹</button><button type="button" data-step="1" aria-label="Next work photo">›</button></div>';
     grid.onclick=function(e){var step=e.target.closest('[data-step]'),tile=e.target.closest('[data-work-photo]');if(step||tile){k=tile?+tile.dataset.workPhoto:(k+Number(step.dataset.step)+work.length)%work.length;tick=0;show()}else if(e.target.closest('.cell'))igOpen(work,k)};
     grid.onmouseenter=function(){grid.dataset.hover='1'};grid.onmouseleave=function(){delete grid.dataset.hover};show();
   }
