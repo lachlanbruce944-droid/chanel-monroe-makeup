@@ -503,3 +503,5 @@ All notable changes to the Chanel Monroe Makeup website, newest first. Every cha
 - Built design mock with switchable options (nav A/B/C, background A/B/C, captions A/B/C, pricing window A/B/C, gallery mix A/B). Random 25 images per group on each load.
 - Added affiliate profile pictures: `images/affiliates/<category>/<handle>.jpg` + `affiliates.csv` (25 accounts). Commit 80e0d07.
 - Created repo with website, gallery and brand images, Chanel's 32 Instagram photos (`images/instagram/`, `index.csv`), inspiration `credits.csv`. Commit 7e424f8.
+
+- 2026-11-29: Float work captions beneath images, hide scrollbars while retaining scrolling, restore transparent site-description tiles, and apply reflective frosted glass styling to public-site buttons.

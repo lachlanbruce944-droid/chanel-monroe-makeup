@@ -1277,6 +1277,30 @@ body[data-g="about"] #info>*,body.m #m-about>*,.atour,.atour-stage,.atour-card,.
 </style>
 
 
+<style>
+
+/* Transparent glass controls and invisible, fully functional scrolling. */
+html,body,body *{scrollbar-width:none!important}
+::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body :is(button,[role="button"],input[type="submit"],input[type="button"],.pill){
+ background:linear-gradient(135deg,#ffffff18,#ffffff04 52%,#ffffff10)!important;
+ border:1px solid #ffffff60!important;
+ box-shadow:inset 0 1px 0 #ffffff70,inset 0 -1px 0 #ffffff12,0 3px 12px #00000010!important;
+ -webkit-backdrop-filter:blur(16px) saturate(125%)!important;backdrop-filter:blur(16px) saturate(125%)!important;
+ color:inherit!important;
+}
+html body :is(button,[role="button"],.pill):hover{background:linear-gradient(135deg,#ffffff30,#ffffff0c)!important;border-color:#ffffffa0!important}
+html body :is(button,[role="button"],.pill):is([aria-pressed="true"],[aria-selected="true"],.on,.sel,.active){border-color:var(--acc,#b78168)!important;box-shadow:inset 0 1px 0 #ffffff90,0 0 0 1px var(--acc,#b78168)!important}
+html body :is(button,[role="button"],.pill):focus-visible{outline:2px solid var(--acc,#b78168)!important;outline-offset:3px}
+html body :is(button,input[type="submit"]):disabled{opacity:.45}
+
+/* Work captions float below the image rather than covering it. */
+.work-main{flex-direction:column;gap:12px;justify-content:flex-start;overflow-y:auto}
+.work-gallery .work-main .cell{flex:0 0 auto;max-width:100%;overflow:hidden}
+.work-gallery .work-main .work-description{position:static;margin:0;padding:0 8px 8px;background:none;color:var(--fg);font:clamp(1rem,2vw,1.125rem)/1.5 var(--fh);text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;box-sizing:border-box;animation:workReveal .6s ease-out}
+.work-gallery .work-main .cell img{max-height:calc(var(--work-height) - 76px)}
+.atour .atour-card{border:1px solid #ffffff60;border-radius:18px;background:linear-gradient(135deg,#ffffff18,#ffffff04 52%,#ffffff10);box-shadow:inset 0 1px 0 #ffffff70,0 8px 28px #0000000c;-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
+</style>
 </head>
 <body data-g="natural">
 <noscript><h1>Chanel Monroe Makeup: mobile makeup artist on the Gold Coast</h1><p>Bridal and wedding makeup, formal and event glam, editorial and photoshoot makeup, SFX and Halloween characters, and party face paint across the Gold Coast, from Coolangatta to Coomera. Trained at the Huxley School of Makeup. Mobile: I come to you. <a href="https://www.instagram.com/chanelmonroemakeup/">Instagram @chanelmonroemakeup</a></p></noscript>
@@ -2003,7 +2027,7 @@ function buildAboutGrid(own){
   function show(){
     if(!grid||!work.length)return;
     var x=work[k],main=grid.querySelector('.work-main');
-    main.innerHTML='<button type="button" class="cell" aria-label="Open main work photo"><img decoding="async" src="'+esc(x.src)+'" alt="'+esc(desc(x))+'"><span>'+esc(desc(x))+'</span></button>';
+    main.innerHTML='<button type="button" class="cell" aria-label="Open main work photo"><img decoding="async" src="'+esc(x.src)+'" alt="'+esc(desc(x))+'"></button><p class="work-description">'+esc(desc(x))+'</p>';
     grid.querySelectorAll('[data-work-photo]').forEach(function(tile){tile.setAttribute('aria-pressed',+tile.dataset.workPhoto===k?'true':'false')});
   }
   if(grid&&work.length){

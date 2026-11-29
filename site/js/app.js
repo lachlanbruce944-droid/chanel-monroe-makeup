@@ -614,7 +614,7 @@ function buildAboutGrid(own){
   function show(){
     if(!grid||!work.length)return;
     var x=work[k],main=grid.querySelector('.work-main');
-    main.innerHTML='<button type="button" class="cell" aria-label="Open main work photo"><img decoding="async" src="'+esc(x.src)+'" alt="'+esc(desc(x))+'"><span>'+esc(desc(x))+'</span></button>';
+    main.innerHTML='<button type="button" class="cell" aria-label="Open main work photo"><img decoding="async" src="'+esc(x.src)+'" alt="'+esc(desc(x))+'"></button><p class="work-description">'+esc(desc(x))+'</p>';
     grid.querySelectorAll('[data-work-photo]').forEach(function(tile){tile.setAttribute('aria-pressed',+tile.dataset.workPhoto===k?'true':'false')});
   }
   if(grid&&work.length){
